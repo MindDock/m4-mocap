@@ -1,0 +1,34 @@
+# Python
+venv/
+.env
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Model files (do NOT commit SMPL binaries)
+models/*.pkl
+models/smpl/
+
+# OS
+.DS_Store
+
+# Editor
+.vscode/
+*.swp
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs
+*.log
+
+# Build
+dist/
+build/
+
+# Misc
+*.so
+*.dylib
+
+# Allow a placeholder if needed
+!models/.gitkeep

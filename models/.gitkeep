@@ -1,0 +1,15 @@
+# SMPL Model Files
+
+Place SMPL model files here:
+
+## Required files for full SMPL support:
+- SMPL_NEUTRAL.pkl
+- SMPL_MALE.pkl
+- SMPL_FEMALE.pkl
+
+## Download from:
+https://smpl.is.tue.mpg.de/
+
+## Note:
+The application will work without these files using a simplified body model.
+For higher quality mesh output, download the official SMPL models.

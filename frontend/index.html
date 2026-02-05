@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M4 MoCap - Real-time Motion Capture</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>M4 MoCap</h1>
+            <p class="subtitle">Real-time Motion Capture for Apple Silicon</p>
+        </header>
+
+        <main>
+            <div class="panel-container">
+                <!-- Video Input Panel -->
+                <div class="panel">
+                    <h2>Input</h2>
+                    <div class="video-container">
+                        <video id="videoElement" autoplay playsinline></video>
+                        <canvas id="overlayCanvas"></canvas>
+                        <img id="previewImage" style="display: none;">
+                    </div>
+                    <div class="controls">
+                        <button id="startCameraBtn" class="btn primary">Start Camera</button>
+                        <button id="stopCameraBtn" class="btn" disabled>Stop</button>
+                        <label class="btn file-input">
+                            Upload Video
+                            <input type="file" id="videoUpload" accept="video/*" hidden>
+                        </label>
+                    </div>
+                    <div class="status" id="inputStatus">Ready</div>
+                </div>
+
+                <!-- 3D View Panel -->
+                <div class="panel panel-3d">
+                    <h2>3D Model</h2>
+                    <div id="threeContainer"></div>
+                    <div class="controls">
+                        <button id="resetViewBtn" class="btn">Reset View</button>
+                        <button id="toggleWireframeBtn" class="btn">Wireframe</button>
+                        <button id="toggleSkeletonBtn" class="btn active">Skeleton</button>
+                        <button id="exportBtn" class="btn">Export OBJ</button>
+                    </div>
+                    <div class="view-info">
+                        <span>Vertices: <span id="vertexCount">0</span></span>
+                        <span>FPS: <span id="fpsCount">0</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Panel -->
+            <div class="info-panel">
+                <div class="info-item">
+                    <h3>Connection</h3>
+                    <div class="status-indicator" id="connectionStatus">
+                        <span class="dot"></span>
+                        <span class="text">Disconnected</span>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <h3>Model</h3>
+                    <span id="modelType">Loading...</span>
+                </div>
+                <div class="info-item">
+                    <h3>Pose</h3>
+                    <span id="poseStatus">No pose</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/OBJExporter.js"></script>
+
+    <!-- App Scripts -->
+    <script src="/static/js/smpl_renderer.js"></script>
+    <script src="/static/js/websocket_client.js"></script>
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
